@@ -28,6 +28,7 @@ import io.ktor.serialization.kotlinx.json.json
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import io.ktor.client.request.header
 
 // Hands-on 1: Panggil AI API Dasar (Gemini)
 // Tugas: lengkapi RealAiRepository.ask() supaya benar-benar memanggil
@@ -64,8 +65,9 @@ class RealAiRepository(
             )
 
             // TODO 2: Kirim POST ke endpoint Gemini
-            val url = "$GEMINI_BASE_URL/$GEMINI_MODEL:generateContent?key=$GEMINI_API_KEY"
+            val url = "$GEMINI_BASE_URL/$GEMINI_MODEL:generateContent"
             val response = client.post(url) {
+                header("x-goog-api-key", GEMINI_API_KEY)
                 contentType(ContentType.Application.Json)
                 setBody(requestBody)
             }

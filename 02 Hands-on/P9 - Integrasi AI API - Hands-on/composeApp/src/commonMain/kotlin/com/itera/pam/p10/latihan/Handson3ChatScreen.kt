@@ -46,7 +46,7 @@ fun Handson3Screen() {
     var input by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false) }
 
-    val repository = remember { MockAiRepository() }
+    val repository = remember { RealAiRepository() }
     val scope = rememberCoroutineScope()
 
     // TODO 3: Buat Column berisi LazyColumn, CircularProgressIndicator, dan Row input + tombol Kirim
