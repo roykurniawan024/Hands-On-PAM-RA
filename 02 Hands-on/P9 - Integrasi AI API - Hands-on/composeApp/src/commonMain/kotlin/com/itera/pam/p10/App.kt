@@ -19,12 +19,14 @@ import androidx.compose.ui.unit.dp
 import com.itera.pam.p10.latihan.Handson1Screen
 import com.itera.pam.p10.latihan.Handson2Screen
 import com.itera.pam.p10.latihan.Handson3Screen
+import com.itera.pam.p10.asisten.AsistenScreen
 
 private enum class Screen(val label: String) {
     Menu("Menu"),
     Latihan1("Latihan 1 - Panggil AI API Dasar"),
     Latihan2("Latihan 2 - Prompt Engineering"),
     Latihan3("Latihan 3 - AI-Powered Chat UI"),
+    Asisten("Bagian 3 - Asisten AI (Kartu Saran)"),
 }
 
 @Composable
@@ -54,6 +56,7 @@ fun App() {
                     Screen.Latihan1 -> Handson1Screen()
                     Screen.Latihan2 -> Handson2Screen()
                     Screen.Latihan3 -> Handson3Screen()
+                    Screen.Asisten -> AsistenScreen()
                 }
             }
         }

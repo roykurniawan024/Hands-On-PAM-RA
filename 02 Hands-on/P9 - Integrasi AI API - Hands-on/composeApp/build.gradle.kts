@@ -1,3 +1,4 @@
+import java.util.Properties
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -8,6 +9,30 @@ plugins {
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.kotlinSerialization)
+}
+
+val generateLocalSecrets by tasks.registering {
+    val localPropsFile = rootProject.file("local.properties")
+    val outputDir = layout.buildDirectory.dir("generated/secrets")
+    outputs.dir(outputDir)
+    outputs.upToDateWhen { false }
+
+    doLast {
+        val props = Properties()
+        if (localPropsFile.exists()) {
+            localPropsFile.inputStream().use { props.load(it) }
+        }
+        val apiKey = props.getProperty("GEMINI_API_KEY", "").trim().replace("\"", "\\\"")
+        val targetFile = outputDir.get().file("com/itera/pam/p10/LocalSecrets.kt").asFile
+        targetFile.parentFile.mkdirs()
+        targetFile.writeText(
+            """
+            package com.itera.pam.p10
+
+            internal const val LOCAL_GEMINI_API_KEY: String = "$apiKey"
+            """.trimIndent() + "\n"
+        )
+    }
 }
 
 kotlin {
@@ -42,6 +67,11 @@ kotlin {
             implementation(libs.androidx.activity.compose)
             implementation(libs.ktor.client.android)
         }
+
+        commonMain {
+            kotlin.srcDir(generateLocalSecrets)
+        }
+
         commonMain.dependencies {
             implementation(compose.runtime)
             implementation(compose.foundation)
