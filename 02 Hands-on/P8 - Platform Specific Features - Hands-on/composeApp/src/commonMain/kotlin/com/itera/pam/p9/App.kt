@@ -20,13 +20,12 @@ import com.itera.pam.p9.latihan.Handson1Screen
 import com.itera.pam.p9.latihan.Handson2Screen
 import com.itera.pam.p9.latihan.Handson3Screen
 
-// Menu sederhana berbasis state (BUKAN Navigation Component — itu materi
-// Pertemuan 5) untuk berpindah antar layar latihan di hands-on ini.
 private enum class Screen(val label: String) {
     Menu("Menu"),
     Latihan1("Latihan 1 - Getar (expect/actual)"),
     Latihan2("Latihan 2 - Permission Check"),
     Latihan3("Latihan 3 - Koin DI"),
+    FotoBukti("Bagian 3 - Tombol Foto"),
 }
 
 @Composable
@@ -56,6 +55,7 @@ fun App() {
                     Screen.Latihan1 -> Handson1Screen()
                     Screen.Latihan2 -> Handson2Screen()
                     Screen.Latihan3 -> Handson3Screen()
+                    Screen.FotoBukti -> FotoBuktiScreen()
                 }
             }
         }
